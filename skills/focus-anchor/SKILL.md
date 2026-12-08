@@ -9,6 +9,8 @@ metadata:
 
 # Focus Anchor
 
+Source: https://github.com/amdsaad/skills · Author: amdsaad (https://amdsaad.com)
+
 The purpose is not to forbid tangents. It is to make every change of direction a **conscious decision**, to keep checking whether the current direction still answers the original question, and to **learn each user's personal drift patterns over time** from a private journal that any AI tool can feed.
 
 This skill is shared and generic. It contains **no personal data**. Everything personal (journal, profile, settings) lives in the user's own private GitHub repo.
@@ -31,7 +33,7 @@ drift-journal/
 **Find or create the repo** (first time a journal is needed in a conversation):
 
 1. Get the user's GitHub login: `gh api user --jq .login`. If that fails, use any other GitHub access the session has; if none works, ask the user for their GitHub username.
-2. Check whether `<login>/drift-journal` exists (`gh repo view <login>/drift-journal`). If the user says they use a different repo name, use that.
+2. Check whether `<login>/drift-journal` exists (`gh repo view <login>/drift-journal`). If the user says they use a different repo name, use that. In sessions where repos must be attached before use, attach it with push access first.
 3. **If it exists:** clone/pull it, read `profile.md` and `settings.json`.
 4. **If it doesn't exist:** tell the user in one line that you're creating a private repo `<login>/drift-journal` for their journal, then:
    ```

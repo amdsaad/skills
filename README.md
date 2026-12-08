@@ -1,6 +1,8 @@
 # Skills
 
-Public agent skills by [@amdsaad](https://github.com/amdsaad). They work with Claude Code, Codex, Cursor, OpenCode and other agents supported by the [`skills` CLI](https://github.com/vercel-labs/skills).
+[![Website](https://img.shields.io/badge/website-amdsaad.com-0a66c2)](https://amdsaad.com) [![GitHub](https://img.shields.io/badge/github-amdsaad-181717?logo=github)](https://github.com/amdsaad)
+
+Public agent skills by [amdsaad](https://amdsaad.com). They work with Claude Code, Codex, Cursor, OpenCode and other agents supported by the [`skills` CLI](https://github.com/vercel-labs/skills).
 
 ## Install
 
@@ -40,3 +42,7 @@ skills/
 ```
 
 To add a skill, create `skills/<skill-name>/SKILL.md` with `name` and `description` in the frontmatter.
+
+## Author
+
+Made by **amdsaad**. For more projects and writing, visit **[amdsaad.com](https://amdsaad.com)**.

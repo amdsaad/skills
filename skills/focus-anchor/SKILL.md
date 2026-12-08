@@ -1,6 +1,10 @@
 ---
 name: focus-anchor
 description: "Keep a conversation anchored to its main goal: goal card, pivot tags, drift reviews, a private GitHub drift journal it sets up itself, a visual dashboard, and a profile that learns each user's patterns. Use at the start of a brainstorm or research chat, on \"checkpoint\" or \"drift review\", or when reviewing a pasted AI transcript for topic drift."
+metadata:
+  author: amdsaad
+  homepage: https://amdsaad.com
+  source: https://github.com/amdsaad/skills
 ---
 
 # Focus Anchor

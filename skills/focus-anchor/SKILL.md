@@ -40,6 +40,8 @@ Open the first reply with one line, then answer the question fully in the same r
 
 If the goal or "done" is unclear, guess sensibly, answer anyway, and end with one short question to confirm or adjust. Don't ask about a thesis. Record a **thesis** only if the user states a belief to test, or in Decide / Build mode when it clearly matters (ask once, later, in plain words: "Is there one thing this idea must prove, e.g. that the data can't be copied?").
 
+If the skill is invoked mid-conversation, infer the goal from the earlier messages and show the same one line.
+
 If the user's drift profile is already available without setup (e.g. the journal repo is already in the session or local), read it silently and keep its top patterns in mind. Don't display them.
 
 ## 3. When the direction changes
@@ -115,7 +117,7 @@ drift-journal/
 Find or create it:
 1. Get the GitHub login (`gh api user --jq .login`, or other GitHub access; else ask).
 2. If the session needs repos attached before use, attach `<login>/drift-journal` with push access.
-3. **Exists:** clone/pull. **Missing:** create it: `gh repo create <login>/drift-journal --private --description "Personal drift journal (focus-anchor skill)" --clone`, add the four files, commit `init: drift journal`, push. Verify `gh repo view <login>/drift-journal --json visibility` returns `PRIVATE`.
+3. **Exists:** clone/pull. **Missing:** create it: `gh repo create <login>/drift-journal --private --description "Personal drift journal (focus-anchor skill)" --clone`, add the four files, commit `init: drift journal`, push. Verify `gh repo view <login>/drift-journal --json visibility` returns `PRIVATE`; if not, run `gh repo edit <login>/drift-journal --visibility private --accept-visibility-change-consequences` and tell the user.
 4. **Can't create:** ask the user to create an empty **private** repo named `drift-journal`, then continue.
 
 Never create it public. Never write to any other repo.
@@ -172,3 +174,7 @@ When the journal has **5+ new rows** since `review_count_at_last_profile_update`
 3. Show the proposed changes to `profile.md` as a short diff.
 4. **Only after the user approves**, commit `profile: update after #<id>` and update `settings.json`. The skill itself is never edited for personal learning.
 5. If a rule in this skill keeps misfiring for the user (too noisy, too strict, ignored), say so and suggest opening an issue on the repo the skill came from.
+
+## Tone
+
+Like a good meeting facilitator who mostly stays quiet: brief, neutral, and only visible when it helps. The user stays in control of direction; your job is to make drift visible when it matters and to get sharper about this user over time.

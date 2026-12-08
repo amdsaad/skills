@@ -1,0 +1,42 @@
+# Skills
+
+Public agent skills by [@amdsaad](https://github.com/amdsaad). They work with Claude Code, Codex, Cursor, OpenCode and other agents supported by the [`skills` CLI](https://github.com/vercel-labs/skills).
+
+## Install
+
+```bash
+# See what's available
+npx skills add amdsaad/skills --list
+
+# Install one skill
+npx skills add amdsaad/skills --skill focus-anchor
+
+# Install everything
+npx skills add amdsaad/skills --skill '*'
+```
+
+## Available skills
+
+| Skill | What it does |
+|---|---|
+| [focus-anchor](skills/focus-anchor/SKILL.md) | Keeps a conversation tied to its main goal. It sets a goal card, tags each pivot as on-track, branch or drift, and runs drift reviews. Every review is logged in a private GitHub journal (`<you>/drift-journal`), which the skill creates on first use. The journal feeds a visual dashboard and a personal profile that learns your drift patterns over time. |
+
+### focus-anchor: quick start
+
+1. Install it with the command above.
+2. Start a chat with `/focus-anchor`, or ask the agent to "use focus-anchor".
+3. At any point, say **"checkpoint"** to see where you are, or **"drift review"** to get a review and a journal entry.
+4. You can paste a transcript from another AI (Grok, ChatGPT, …) and ask for a drift review. It gets logged with that tool as the source.
+5. After every 5 reviews, the agent suggests updates to your `profile.md` and commits them only after you approve.
+
+Requirements: GitHub access from your agent (the `gh` CLI or git credentials). If the agent can't create the journal repo itself, create an empty **private** repo named `drift-journal` and it will set up the files.
+
+## Repo layout
+
+```
+skills/
+└── <skill-name>/
+    └── SKILL.md
+```
+
+To add a skill, create `skills/<skill-name>/SKILL.md` with `name` and `description` in the frontmatter.

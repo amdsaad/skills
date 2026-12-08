@@ -21,7 +21,7 @@ npx skills add amdsaad/skills --skill '*'
 
 | Skill | What it does |
 |---|---|
-| [focus-anchor](skills/focus-anchor/SKILL.md) | Keeps a conversation tied to its main goal without getting in the way. It shows a one-line goal, alerts you in one line only when the chat really drifts, and runs drift reviews on request. Each review is saved to a private GitHub journal (`<you>/drift-journal`), which feeds a dashboard and a personal profile that learns your drift patterns over time. |
+| [focus-anchor](skills/focus-anchor/SKILL.md) | Keeps a conversation tied to its main goal without getting in the way. It shows a one-line goal, alerts you in one line only when the chat really drifts, and runs drift reviews on request. Reviews can be saved to an optional journal (a private GitHub repo, a folder on your computer, or a block you copy and keep), which feeds a dashboard and a personal profile that learns your drift patterns over time. |
 
 ### focus-anchor: quick start
 
@@ -31,7 +31,13 @@ npx skills add amdsaad/skills --skill '*'
 4. You can paste a transcript from another AI (Grok, ChatGPT, …) and ask for a drift review. It gets logged with that tool as the source.
 5. After every 5 reviews, the agent suggests updates to your `profile.md` and commits them only after you approve.
 
-Requirements: GitHub access from your agent (the `gh` CLI or git credentials). If the agent can't create the journal repo itself, create an empty **private** repo named `drift-journal` and it will set up the files.
+Requirements: none. The journal is optional, and you choose where it lives at your first drift review:
+
+| Storage | Needs | Good for |
+|---|---|---|
+| Private GitHub repo (`<you>/drift-journal`) | GitHub access from your agent (`gh` CLI or git) | Using several machines or agents |
+| Local folder (`~/drift-journal/`) | An agent running on your computer (e.g. Claude Code) | No account, everything stays local |
+| Copy-paste | Nothing | ChatGPT, Grok or any chat without file access: keep the block and paste it back next time |
 
 ## Repo layout
 
